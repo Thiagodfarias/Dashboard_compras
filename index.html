@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Compras 2026</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+:root {
+  --brand: #0E1543;
+  --brand-deep: #080d2e;
+  --brand-mid: #1a2260;
+  --brand-soft: #2a3480;
+  --accent: #7CFFB8;
+  --accent-dim: rgba(124,255,184,0.15);
+  --accent-dimmer: rgba(124,255,184,0.07);
+ 
+  --bg: #ffffff;
+  --bg-secondary: #f4f5f8;
+  --bg-tertiary: #eceef4;
+  --surface: #ffffff;
+  --text: #0E1543;
+  --text-secondary: #4a5275;
+  --text-tertiary: #8b93b8;
+  --border: rgba(14,21,67,0.1);
+  --border-md: rgba(14,21,67,0.18);
+  --shadow: 0 2px 12px rgba(14,21,67,0.08);
+ 
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+ 
+  --font: 'Nunito', sans-serif;
+ 
+  --green: #0a7a4a;
+  --green-light: #dcfaee;
+  --amber: #7a4a00;
+  --amber-light: #fff3dc;
+  --red: #8a1f1f;
+  --red-light: #fdeaea;
+}
+ 
+[data-theme="dark"] {
+  --bg: #0b0f2a;
+  --bg-secondary: #0e1338;
+  --bg-tertiary: #080d20;
+  --surface: #111840;
+  --text: #e8eaf5;
+  --text-secondary: #8b93c8;
+  --text-tertiary: #4a5280;
+  --border: rgba(124,255,184,0.1);
+  --border-md: rgba(124,255,184,0.2);
+  --shadow: 0 2px 20px rgba(0,0,0,0.4);
+ 
+  --green: #7CFFB8;
+  --green-light: rgba(124,255,184,0.12);
+  --amber: #ffc96b;
+  --amber-light: rgba(255,201,107,0.12);
+  --red: #ff8080;
+  --red-light: rgba(255,128,128,0.12);
+}
+ 
+html, body, button, input, textarea, select {
+  height: 100%;
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg-tertiary);
+  color: var(--text);
+  transition: background .3s, color .3s;
+}
+ 
+header {
+  background: var(--brand);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 58px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.3);
+}
+ 
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-left img{
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: block;
+}
+ 
+.header-title { font-size: 15px; font-weight: 600; color: #fff; }
+.header-sub { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 1px; }
+ 
+.header-right { display: flex; align-items: center; gap: 10px; }
+ 
+.theme-toggle {
+  width: 34px; height: 34px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.07);
+  color: rgba(255,255,255,0.7);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  transition: background .2s, color .2s;
+}
+.theme-toggle:hover { background: rgba(255,255,255,0.15); color: #fff; }
+ 
+.header-badge {
+  font-size: 11px; padding: 4px 10px;
+  background: var(--accent-dim);
+  color: var(--accent);
+  border: 1px solid rgba(124,255,184,0.25);
+  border-radius: 20px; font-weight: 500;
+  white-space: nowrap;
+}
+ 
+/* LAYOUT */
+.container { max-width: 860px; margin: 0 auto; padding: 24px 16px 40px; }
+ 
+/* TABS */
+.tabs-wrapper {
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 5px;
+  display: flex;
+  gap: 4px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow);
+}
+ 
+.tab-btn {
+  flex: 1;
+  padding: 9px 10px;
+  font-size: 13px; font-weight: 500;
+  background: none; border: none;
+  border-radius: var(--radius-lg);
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  transition: all .2s;
+  white-space: nowrap;
+}
+.tab-btn i { font-size: 16px; }
+.tab-btn.active {
+  background: var(--brand);
+  color: var(--accent);
+  box-shadow: 0 2px 10px rgba(14,21,67,0.3);
+}
+[data-theme="dark"] .tab-btn.active { box-shadow: 0 2px 16px rgba(0,0,0,0.5); }
+.tab-btn:hover:not(.active) { background: var(--bg-secondary); color: var(--text); }
+ 
+/* PAGE */
+.page { display: none; }
+.page.active { display: block; animation: fadeIn .25s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+ 
+/* KPI GRID */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+ 
+.kpi {
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+.kpi::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--accent);
+  opacity: 0.5;
+}
+.kpi.accent::before { opacity: 1; }
+ 
+.kpi-icon {
+  font-size: 18px;
+  color: var(--accent);
+  margin-bottom: 10px;
+  opacity: 0.8;
+}
+[data-theme="light"] .kpi-icon { color: var(--brand); }
+ 
+.kpi-label { font-size: 11px; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 5px; }
+.kpi-value { font-size: 22px; font-weight: 700; color: var(--text); line-height: 1; }
+.kpi-value.accent { color: var(--accent); }
+[data-theme="light"] .kpi-value.accent { color: var(--brand); }
+.kpi-value.positive { color: var(--green); }
+.kpi-value.amber { color: var(--amber); }
+.kpi-sub { font-size: 11px; color: var(--text-tertiary); margin-top: 5px; }
+ 
+/* CARD */
+.card {
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.card-title {
+  font-size: 12px; font-weight: 600; color: var(--text-secondary);
+  text-transform: uppercase; letter-spacing: .06em; margin-bottom: 16px;
+  display: flex; align-items: center; gap: 8px;
+}
+.card-title i { font-size: 15px; color: var(--accent); }
+[data-theme="light"] .card-title i { color: var(--brand); }
+ 
+/* CHART */
+.chart-wrap { position: relative; width: 100%; }
+ 
+/* TABLE */
+.table-wrap { overflow-x: auto; border-radius: var(--radius-md); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 480px; }
+th {
+  font-size: 10px; font-weight: 600; color: var(--text-tertiary);
+  text-align: left; padding: 8px 12px;
+  border-bottom: 0.5px solid var(--border);
+  text-transform: uppercase; letter-spacing: .06em;
+  background: var(--bg-secondary);
+}
+th:first-child { border-radius: var(--radius-sm) 0 0 0; }
+th:last-child { border-radius: 0 var(--radius-sm) 0 0; }
+td { padding: 9px 12px; border-bottom: 0.5px solid var(--border); color: var(--text); font-size: 13px; }
+tr:last-child td { border-bottom: none; font-weight: 600; background: var(--bg-secondary); }
+tr:hover:not(:last-child) td { background: var(--bg-secondary); }
+ 
+/* BADGE */
+.badge {
+  display: inline-block; font-size: 11px; font-weight: 500;
+  padding: 3px 9px; border-radius: 20px;
+}
+.badge-green { background: var(--green-light); color: var(--green); }
+.badge-amber { background: var(--amber-light); color: var(--amber); }
+.badge-gray { background: var(--bg-secondary); color: var(--text-tertiary); border: 0.5px solid var(--border); }
+ 
+/* COMPARE */
+.compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+.compare-card {
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+.compare-year {
+  font-size: 11px; font-weight: 700; color: var(--text-tertiary);
+  text-transform: uppercase; letter-spacing: .06em; margin-bottom: 12px;
+  padding-bottom: 8px; border-bottom: 0.5px solid var(--border);
+}
+.compare-year.now { color: var(--accent); }
+[data-theme="light"] .compare-year.now { color: var(--brand); }
+.compare-item { display: flex; justify-content: space-between; font-size: 12px; padding: 6px 0; border-bottom: 0.5px solid var(--border); gap: 8px; align-items: center; }
+.compare-item:last-child { border-bottom: none; }
+.compare-label { color: var(--text-secondary); }
+.compare-val { font-weight: 600; text-align: right; font-size: 11px; }
+.compare-val.better { color: var(--green); }
+.compare-val.worse { color: var(--red); }
+ 
+/* SECTION HEADER */
+.section-header { display: flex; align-items: center; gap: 10px; margin: 22px 0 12px; }
+.section-label {
+  font-size: 11px; font-weight: 700; color: var(--text-tertiary);
+  text-transform: uppercase; letter-spacing: .07em; white-space: nowrap;
+}
+.section-line { flex: 1; height: 0.5px; background: var(--border); }
+ 
+/* ROADMAP */
+.roadmap { display: flex; flex-direction: column; gap: 8px; }
+.roadmap-item {
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  display: flex; gap: 14px; align-items: flex-start;
+  box-shadow: var(--shadow);
+  transition: border-color .2s;
+}
+.roadmap-item:hover { border-color: var(--border-md); }
+.roadmap-icon {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; font-size: 16px;
+}
+.icon-wip { background: var(--amber-light); color: var(--amber); }
+.icon-future { background: var(--bg-secondary); color: var(--text-tertiary); border: 0.5px solid var(--border); }
+.roadmap-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+.roadmap-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.55; }
+.roadmap-date { font-size: 11px; color: var(--text-tertiary); margin-top: 5px; }
+ 
+/* INFO BOX */
+.info-box {
+  margin-top: 16px; padding: 13px 16px;
+  background: var(--accent-dimmer);
+  border: 0.5px solid rgba(124,255,184,0.2);
+  border-radius: var(--radius-md);
+  font-size: 12px; color: var(--text-secondary);
+  display: flex; align-items: flex-start; gap: 8px;
+}
+[data-theme="light"] .info-box { background: var(--bg-secondary); border-color: var(--border); }
+.info-box i { font-size: 15px; flex-shrink: 0; margin-top: 1px; color: var(--accent); }
+[data-theme="light"] .info-box i { color: var(--brand); }
+ 
+/* FOOTER */
+footer {
+  text-align: center; padding: 28px 16px 16px;
+  font-size: 11px; color: var(--text-tertiary);
+}
+ 
+/* MOBILE */
+@media (max-width: 600px) {
+  header { padding: 0 14px; height: 52px; }
+  .header-title { font-size: 13px; }
+  .header-badge { display: none; }
+  .container { padding: 16px 10px 32px; }
+  .tab-btn .tab-label { display: none; }
+  .tab-btn { padding: 9px; }
+  .kpi-grid { grid-template-columns: 1fr 1fr; }
+  .kpi-value { font-size: 18px; }
+  .compare-grid { grid-template-columns: 1fr; }
+  .card { padding: 14px; }
+  table { font-size: 12px; }
+  td, th { padding: 7px 8px; }
+}
+ 
+@media (max-width: 380px) {
+  .kpi-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+ 
+<header>
+  <div class="header-left">
+    <img src="./logo_energin.png" alt="Energin">
+    <div>
+      <div class="header-title">Compras</div>
+      <div class="header-sub">Resultados e projeções em 2026</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <span class="header-badge"><i class="ti ti-calendar" style="font-size:12px;vertical-align:-1px;margin-right:4px;"></i>Maio 2026</span>
+    <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn" aria-label="Alternar tema">
+      <i class="ti ti-moon" id="themeIcon"></i>
+    </button>
+  </div>
+</header>
+ 
+<div class="container">
+ 
+  <nav class="tabs-wrapper" role="tablist">
+    <button class="tab-btn active" onclick="showPage('compras', this)" role="tab">
+      <i class="ti ti-shopping-cart"></i><span class="tab-label">Compras</span>
+    </button>
+    <button class="tab-btn" onclick="showPage('roadmap', this)" role="tab">
+      <i class="ti ti-route"></i><span class="tab-label">Melhorias</span>
+    </button>
+  </nav> 
+  <!-- ===== PÁGINA 1: COMPRAS ===== -->
+  <div id="page-compras" class="page active">
+ 
+    <div class="kpi-grid">
+      <div class="kpi accent">
+        <div class="kpi-icon"><i class="ti ti-pig-money"></i></div>
+        <div class="kpi-label">Total economizado em R$</div>
+        <div class="kpi-value positive" id="kpi-economizado">R$ 0k</div>
+        <div class="kpi-sub">Fevereiro – Abril 2026</div>
+      </div>
+      <div class="kpi accent">
+        <div class="kpi-icon"><i class="ti ti-discount"></i></div>
+        <div class="kpi-label">Desconto médio em %</div>
+        <div class="kpi-value positive" id="kpi-desconto">0%</div>
+        <div class="kpi-sub">Desconto sobre valor orçado</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-icon"><i class="ti ti-receipt"></i></div>
+        <div class="kpi-label">Total gasto em R$</div>
+        <div class="kpi-value" id="kpi-gasto">R$ 0k</div>
+        <div class="kpi-sub">Realizado</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-icon"><i class="ti ti-clipboard-list"></i></div>
+        <div class="kpi-label">Total orçado em R$</div>
+        <div class="kpi-value" id="kpi-orcado">R$ 0k</div>
+        <div class="kpi-sub">Previsto</div>
+      </div>
+    </div>
+ 
+    <div class="card">
+      <div class="card-title"><i class="ti ti-chart-bar"></i>Economia por mês em 2026</div>
+      <div class="chart-wrap" style="height:300px;">
+        <canvas id="comprasChart"
+          role="img"
+          aria-label="Gráfico de barras com desconto economizado por mês: fev R$3.530 (16,64%), mar R$15.447 (13,75%), abr R$25.439 (13,03%)">
+          Fev: R$3.530 (16,64%) — Mar: R$15.447 (13,75%) — Abr: R$25.439 (13,03%)
+        </canvas>
+      </div>
+    </div>
+ 
+    <div class="card">
+      <div class="card-title"><i class="ti ti-table"></i>Resumo mensal</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Mês</th><th>Orçado</th><th>Desconto</th><th>Gasto real</th><th>% Desc.</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Fevereiro</td><td>R$ 24.742,07</td><td>R$ 3.530,26</td><td>R$ 21.211,81</td><td>16,64%</td><td><span class="badge badge-green">concluído</span></td></tr>
+            <tr><td>Março</td><td>R$ 127.815,12</td><td>R$ 15.446,88</td><td>R$ 112.368,24</td><td>13,75%</td><td><span class="badge badge-green">concluído</span></td></tr>
+            <tr><td>Abril</td><td>R$ 220.709,54</td><td>R$ 25.438,70</td><td>R$ 195.270,84</td><td>13,03%</td><td><span class="badge badge-green">concluído</span></td></tr>
+            <tr><td>Maio – Dez</td><td>—</td><td>—</td><td>—</td><td>—</td><td><span class="badge badge-gray">aguardando</span></td></tr>
+            <tr><td>Total 2026</td><td>R$ 373.266,72</td><td>R$ 44.415,84</td><td>R$ 328.850,89</td><td>14,47%</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+ 
+  </div>
+    <!-- ===== PÁGINA 3: MELHORIAS ===== -->
+  <div id="page-roadmap" class="page">
+ 
+    <div class="section-header">
+      <span class="section-label">O que mudou em 2026 vs 2025</span>
+      <div class="section-line"></div>
+    </div>
+ 
+    <div class="compare-grid">
+      <div class="compare-card">
+        <div class="compare-year">2025 — antes</div>
+        <!-- EDITE AQUI: situação anterior -->
+        <div class="compare-item"><span class="compare-label">Processo de cotação</span><span class="compare-val worse">Informal</span></div>
+        <div class="compare-item"><span class="compare-label">Controle de savings</span><span class="compare-val worse">Sem rastreio</span></div>
+        <div class="compare-item"><span class="compare-label">Relatórios</span><span class="compare-val worse">Sem rastreio</span></div>
+        <div class="compare-item"><span class="compare-label">Planilha Financeira</span><span class="compare-val worse">Sem rastreio</span></div>
+        <div class="compare-item"><span class="compare-label">Homologação fornecedor</span><span class="compare-val worse">Sem rastreio</span></div>
+        <div class="compare-item"><span class="compare-label">Compras no Taurus</span><span class="compare-val worse">Necessidade de um fluxo</span></div>
+        <div class="compare-item"><span class="compare-label">Planilha de cotação</span><span class="compare-val worse">Cada setor faz a sua</span></div>
+        <div class="compare-item"><span class="compare-label">Planilha de Fornecedores/Serviços</span><span class="compare-val worse">Sem rastreio</span></div>
+      </div>
+      <div class="compare-card">
+        <div class="compare-year now">2026 — agora</div>
+        <!-- EDITE AQUI: situação atual -->
+        <div class="compare-item"><span class="compare-label">Processo de cotação</span><span class="compare-val better">Padronizado</span></div>
+        <div class="compare-item"><span class="compare-label">Controle de savings</span><span class="compare-val better">14,47% desconto em média</span></div>
+        <div class="compare-item"><span class="compare-label">Relatórios</span><span class="compare-val better">Dashboard mensal</span></div>
+        <div class="compare-item"><span class="compare-label">Planilha Financeira</span><span class="compare-val better">Criada e compartilhada com o financeiro</span></div>
+        <div class="compare-item"><span class="compare-label">Homologação fornecedor</span><span class="compare-val better">Em implantação</span></div>
+        <div class="compare-item"><span class="compare-label">Compras no Taurus</span><span class="compare-val better">Melhorias em implementação</span></div>
+        <div class="compare-item"><span class="compare-label">Planilha de cotação</span><span class="compare-val better">Implementar uniforme para toda a empresa</span></div>
+        <div class="compare-item"><span class="compare-label">Planilha de Fornecedores/Serviços</span><span class="compare-val better">Em implementação</span></div>
+      </div>
+    </div>
+     <div class="section-header">
+      <span class="section-label">Implementado</span>
+      <div class="section-line"></div>
+    </div>
+ 
+    <!-- EDITE AQUI: itens em andamento -->
+    <div class="roadmap">
+      <div class="roadmap-item">
+        <div class="roadmap-icon icon-wip"><i class="ti ti-checklist"></i></div>
+        <div>
+          <div class="roadmap-title">Processo de cotação</div>
+          <div class="roadmap-desc">Planilha padronizada para cotações e criação rastreio.</div>
+          <div class="roadmap-date"><i class="ti ti-circle-check" style="font-size:12px;vertical-align:-1px;"></i> Consolidado — 2026</div>
+        </div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-icon icon-wip"><i class="ti ti-checklist"></i></div>
+        <div>
+          <div class="roadmap-title">Controle de savings</div>
+          <div class="roadmap-desc">Criada planilha para controle para acompanhamento de savings mensal</div>
+          <div class="roadmap-date"><i class="ti ti-circle-check" style="font-size:12px;vertical-align:-1px;"></i> Consolidado — 2026</div>
+        </div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-icon icon-wip"><i class="ti ti-checklist"></i></div>
+        <div>
+          <div class="roadmap-title">Relatórios</div>
+          <div class="roadmap-desc">Criação de dashboard mensal para acompanhamento de desempenho no setor de compras.</div>
+          <div class="roadmap-date"><i class="ti ti-circle-check" style="font-size:12px;vertical-align:-1px;"></i> Consolidado — 2026</div>
+        </div>
+      </div>
+         <div class="roadmap-item">
+        <div class="roadmap-icon icon-wip"><i class="ti ti-checklist"></i></div>
+        <div>
+          <div class="roadmap-title">Planilha Financeira</div>
+          <div class="roadmap-desc">Criação de planilha com todas as notas de entrada de compras assim como controle de forma de pagamento.</div>
+          <div class="roadmap-date"><i class="ti ti-circle-check" style="font-size:12px;vertical-align:-1px;"></i> Consolidado — 2026</div>
+        </div>
+      </div>
+
+    <div class="section-header">
+      <span class="section-label">Em andamento</span>
+      <div class="section-line"></div>
+    </div>
+ 
+    <!-- EDITE AQUI: itens em andamento -->
+    <div class="roadmap">
+      <div class="roadmap-item">
+        <div class="roadmap-icon icon-wip"><i class="ti ti-file-description"></i></div>
+        <div>
+          <div class="roadmap-title">Homologação de fornecedores</div>
+          <div class="roadmap-desc">Criação de critérios e cadastro de fornecedores (Documentação/Capacidade Técnica/Condições comerciais/Qualidade dos produtos e serviços)</div>
+          <div class="roadmap-date"><i class="ti ti-clock" style="font-size:12px;vertical-align:-1px;"></i> Em andamento — 2026</div>
+        </div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-icon icon-wip"><i class="ti ti-file-description"></i></div>
+        <div>
+          <div class="roadmap-title">Processo de melhoria no sistema de Compras no Taurus</div>
+          <div class="roadmap-desc">Revisão e solicitação de adequação junto a Projex do sistema para atender às necessidades do setor.</div>
+          <div class="roadmap-date"><i class="ti ti-clock" style="font-size:12px;vertical-align:-1px;"></i> Em andamento — 2026</div>
+        </div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-icon icon-wip"><i class="ti ti-file-description"></i></div>
+        <div>
+          <div class="roadmap-title">Planilha de cotação uniforme</div>
+          <div class="roadmap-desc">Preparação e implementação de planilha padronizada para cotações de todos os setores da empresa para visualização e análise facilitada.</div>
+          <div class="roadmap-date"><i class="ti ti-clock" style="font-size:12px;vertical-align:-1px;"></i> Em andamento — 2026</div>
+        </div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-icon icon-wip"><i class="ti ti-file-description"></i></div>
+        <div>
+          <div class="roadmap-title">Planilha de Fornecedores e Serviços no Interior</div>
+          <div class="roadmap-desc">Criar um registro por município com informações sobre fornecedores e serviços para facilitar as cotações.</div>
+          <div class="roadmap-date"><i class="ti ti-clock" style="font-size:12px;vertical-align:-1px;"></i> Em andamento — 2026</div>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="section-header">
+      <span class="section-label">Próximas metas</span>
+      <div class="section-line"></div>
+    </div>
+ 
+    <div class="roadmap">
+      <div class="roadmap-item">
+        <div class="roadmap-icon icon-future"><i class="ti ti-target-arrow"></i></div>
+        <div>
+          <div class="roadmap-title">Economia</div>
+          <div class="roadmap-desc">Reduzir solicitações emergenciais através de planejamento e programação de compras.</div>
+          <div class="roadmap-date"><i class="ti ti-calendar" style="font-size:12px;vertical-align:-1px;"></i> Previsto para 2026</div>
+        </div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-icon icon-future"><i class="ti ti-target-arrow"></i></div>
+        <div>
+          <div class="roadmap-title">Fornecedores</div>
+          <div class="roadmap-desc">Ampliar a base de fornecedores para diversificar opções e melhorar negociações.</div>
+          <div class="roadmap-date"><i class="ti ti-calendar" style="font-size:12px;vertical-align:-1px;"></i> Previsto 2026</div>
+        </div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-icon icon-future"><i class="ti ti-target-arrow"></i></div>
+        <div>
+          <div class="roadmap-title">Tempo de resposta</div>
+          <div class="roadmap-desc">Definir prazos máximos para resposta a solicitações de cotação, emergenciais, pedido de compra, cadastro de fornecedores e retorno ao solicitante</div>
+          <div class="roadmap-date"><i class="ti ti-calendar" style="font-size:12px;vertical-align:-1px;"></i> Previsto 2026</div>
+        </div>
+      </div>
+
+      <div class="roadmap-item">
+        <div class="roadmap-icon icon-future"><i class="ti ti-target-arrow"></i></div>
+        <div>
+          <div class="roadmap-title">Meta de savings anual</div>
+          <div class="roadmap-desc">Estabelecer meta formal de economia anual por categoria com acompanhamento mensal.</div>
+          <div class="roadmap-date"><i class="ti ti-calendar" style="font-size:12px;vertical-align:-1px;"></i> Previsto 2026</div>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="info-box">
+      <i class="ti ti-book"></i>
+      <span> “Todo trabalho árduo traz proveito, mas o só falar leva à pobreza.” — Provérbios 14:23</span>
+    </div>
+ 
+  </div>
+ 
+</div>
+ 
+<footer>Setor de Compras · Resultados 2026</footer>
+ 
+<script>
+/* ======================================================
+   TEMA
+====================================================== */
+function getPreferred() {
+  const stored = localStorage.getItem('theme');
+  if (stored) return stored;
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+ 
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  document.getElementById('themeIcon').className = theme === 'dark' ? 'ti ti-sun' : 'ti ti-moon';
+  localStorage.setItem('theme', theme);
+  /* Rebuild só se o Chart.js já carregou */
+  if (typeof Chart !== 'undefined') rebuildCharts();
+}
+ 
+function toggleTheme() {
+  applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+}
+ 
+/* Aplica tema ANTES do Chart.js existir — rebuildCharts fica pra depois */
+(function() {
+  const t = localStorage.getItem('theme') ||
+    (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', t);
+  document.getElementById('themeIcon').className = t === 'dark' ? 'ti ti-sun' : 'ti ti-moon';
+})();
+ 
+/* ======================================================
+   TABS
+====================================================== */
+function showPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  btn.classList.add('active');
+  if (id === 'compras')    { buildComprasChart(); animateKpis('compras'); }
+  if (id === 'saneamento') { buildSanChart();     animateKpis('saneamento'); }
+  if (id === 'roadmap')    animateKpis('roadmap');
+}
+ 
+/* ======================================================
+   CORES DINÂMICAS
+====================================================== */
+function colors() {
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  return {
+    brand:   '#0E1543',
+    accent:  '#7CFFB8',
+    grid:    dark ? 'rgba(255,255,255,0.06)' : 'rgba(14,21,67,0.07)',
+    text:    dark ? '#8b93c8' : '#4a5275',
+    barA:    dark ? '#7CFFB8' : '#0E1543',
+    barB:    dark ? 'rgba(124,255,184,0.30)' : 'rgba(14,21,67,0.28)',
+    labelTop: dark ? '#7CFFB8' : '#0E1543',
+    labelSub: dark ? 'rgba(124,255,184,0.55)' : 'rgba(14,21,67,0.45)',
+    ttBg:    '#0E1543',
+    ttBody:  dark ? '#e8eaf5' : '#ffffff',
+  };
+}
+ 
+/* ======================================================
+   PLUGIN: labels no topo das barras (funciona em Chart.js 4)
+====================================================== */
+const topLabelPlugin = {
+  id: 'topLabels',
+  afterDatasetsDraw(chart, args, opts) {
+    if (!opts || !opts.enabled) return;
+    const { ctx } = chart;
+    const meta = chart.getDatasetMeta(0);
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const colMain = dark ? '#7CFFB8' : '#0E1543';
+    const colSub  = dark ? 'rgba(124,255,184,0.6)' : 'rgba(14,21,67,0.45)';
+ 
+    meta.data.forEach((bar, i) => {
+      const val  = chart.data.datasets[0].data[i];
+      const pcts = opts.pct || [];
+      const x = bar.x;
+      const y = bar.y;
+ 
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.font = '11px Nunito, sans-serif';
+      ctx.fillStyle = colMain;
+      ctx.fillText('R$ ' + (val / 1000).toFixed(1) + 'k', x, y - 22);
+ 
+      if (pcts[i]) {
+        ctx.font = '11px Nunito, sans-serif';
+        ctx.fillStyle = colSub;
+        ctx.fillText('(' + pcts[i] + ')', x, y - 8);
+      }
+      ctx.restore();
+    });
+  }
+};
+ 
+Chart.register(topLabelPlugin);
+ 
+/* ======================================================
+   CHART: COMPRAS
+====================================================== */
+let comprasInst = null;
+ 
+function buildComprasChart() {
+  const el = document.getElementById('comprasChart');
+  if (!el) return;
+  if (comprasInst) { comprasInst.destroy(); comprasInst = null; }
+ 
+  const c = colors();
+  const savings = [3530.26, 15446.88, 25438.70];
+  const pct     = ['16,64%', '13,75%', '13,03%'];
+ 
+  comprasInst = new Chart(el, {
+    type: 'bar',
+    data: {
+      labels: ['Fevereiro', 'Março', 'Abril'],
+      datasets: [{
+        label: 'Economia (R$)',
+        data: savings,
+        backgroundColor: c.barA,
+        borderRadius: 10,
+        borderSkipped: false,
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: { duration: 1000, easing: 'easeOutQuart' },
+      layout: { padding: { top: 40 } },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: c.ttBg,
+          titleColor: '#fff',
+          bodyColor: c.accent,
+          padding: 10,
+          cornerRadius: 8,
+          callbacks: {
+            label: ctx => ' R$ ' + ctx.raw.toLocaleString('pt-BR', { minimumFractionDigits: 2 }),
+            afterLabel: ctx => ' Desconto: ' + pct[ctx.dataIndex]
+          }
+        },
+        topLabels: { enabled: true, pct }
+      },
+      scales: {
+        x: {
+          ticks: { color: c.text, font: { size: 12, weight: '500' }, autoSkip: false },
+          grid: { display: false },
+          border: { display: false }
+        },
+        y: {
+          ticks: { color: c.text, callback: v => 'R$' + (v / 1000).toFixed(0) + 'k', font: { size: 11 } },
+          grid: { color: c.grid },
+          border: { display: false }
+        }
+      }
+    }
+  });
+}
+ 
+/* ======================================================
+   CHART: SANEAMENTO
+====================================================== */
+let sanInst = null;
+ 
+function buildSanChart() {
+  const el = document.getElementById('sanChart');
+  if (!el) return;
+  if (sanInst) { sanInst.destroy(); sanInst = null; }
+ 
+  const c = colors();
+ 
+  sanInst = new Chart(el, {
+    type: 'bar',
+    data: {
+      labels: ['Pessoal', 'Custos Fixos', 'Compras', 'Equipamentos', 'Aluguel', 'Variáveis'],
+      datasets: [
+        {
+          label: 'Março',
+          data: [64980.18, 82935.59, 19967.24, 14634.65, 8500, 700],
+          backgroundColor: c.barA,
+          borderRadius: 6,
+          borderSkipped: false,
+        },
+        {
+          label: 'Abril',
+          data: [61942.82, 88357.40, 19151.10, 19730.38, 7750, 600],
+          backgroundColor: c.barB,
+          borderRadius: 6,
+          borderSkipped: false,
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: { duration: 900, easing: 'easeOutQuart' },
+      plugins: {
+        legend: { display: false },
+        topLabels: { enabled: false },
+        tooltip: {
+          backgroundColor: c.ttBg,
+          titleColor: '#fff',
+          bodyColor: c.ttBody,
+          padding: 10,
+          cornerRadius: 8,
+          callbacks: {
+            label: ctx => ' ' + ctx.dataset.label + ': R$ ' +
+              ctx.raw.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 0 })
+          }
+        }
+      },
+      scales: {
+        x: {
+          ticks: { color: c.text, font: { size: 11 }, autoSkip: false, maxRotation: 15 },
+          grid: { display: false },
+          border: { display: false }
+        },
+        y: {
+          ticks: { color: c.text, callback: v => 'R$' + (v / 1000).toFixed(0) + 'k', font: { size: 11 } },
+          grid: { color: c.grid },
+          border: { display: false }
+        }
+      }
+    }
+  });
+}
+ 
+/* ======================================================
+   REBUILD ao trocar tema
+====================================================== */
+function rebuildCharts() {
+  const active = document.querySelector('.page.active');
+  if (!active) return;
+  if (active.id === 'page-compras')    buildComprasChart();
+  if (active.id === 'page-saneamento') buildSanChart();
+}
+ 
+/* ======================================================
+   CONTADOR ANIMADO NOS KPIs
+====================================================== */
+const kpiData = {
+  compras: [
+    { sel: '#kpi-economizado', start: 0, end: 44.4,  prefix: 'R$ ', suffix: 'k', dec: 1 },
+    { sel: '#kpi-desconto',    start: 0, end: 14.47, prefix: '',    suffix: '%', dec: 2 },
+    { sel: '#kpi-gasto',       start: 0, end: 328.9, prefix: 'R$ ', suffix: 'k', dec: 1 },
+    { sel: '#kpi-orcado',      start: 0, end: 373.3, prefix: 'R$ ', suffix: 'k', dec: 1 },
+  ],
+  saneamento: [
+    { sel: '#kpi-total-san',   start: 0, end: 389.2, prefix: 'R$ ', suffix: 'k', dec: 1 },
+    { sel: '#kpi-media-san',   start: 0, end: 194.6, prefix: 'R$ ', suffix: 'k', dec: 1 },
+    { sel: '#kpi-pessoal-san', start: 0, end: 126.9, prefix: 'R$ ', suffix: 'k', dec: 1 },
+  ]
+};
+ 
+function animateCounter(el, start, end, prefix, suffix, dec, duration) {
+  if (!el) return;
+  const startTime = performance.now();
+  function step(now) {
+    const p = Math.min((now - startTime) / duration, 1);
+    const ease = 1 - Math.pow(1 - p, 3);
+    const val = start + (end - start) * ease;
+    el.textContent = prefix + val.toFixed(dec) + suffix;
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+ 
+function animateKpis(page) {
+  const list = kpiData[page];
+  if (!list) return;
+  list.forEach(item => {
+    const el = document.querySelector(item.sel);
+    animateCounter(el, item.start, item.end, item.prefix, item.suffix, item.dec, 950);
+  });
+}
+ 
+/* ======================================================
+   INIT
+====================================================== */
+window.addEventListener('load', function() {
+  buildComprasChart();
+  animateKpis('compras');
+});
+</script>
+</body>
+</html>
+ 
