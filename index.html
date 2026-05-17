@@ -65,7 +65,7 @@
 }
  
 html, body, button, input, textarea, select {
-  height: 100%;
+  min-height: 100%; 
   font-family: 'Nunito', sans-serif;
   background: var(--bg-tertiary);
   color: var(--text);
@@ -73,16 +73,34 @@ html, body, button, input, textarea, select {
 }
  
 header {
-  background: var(--brand);
+  position: relative; 
+  width: 100%;
+  box-sizing: border-box;
+  z-index: 100;
+  background: transparent;
+  padding: 0 16px; 
+}
+
+.header-content {
+  max-width: 860px;
+  width: 100%; 
+  height: 58px;
+  margin: 12px auto 0; 
   padding: 0 24px;
+  box-sizing: border-box; 
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 58px;
-  position: sticky;
-  top: 0;
-  z-index: 100;
+  position: relative;
+  background: var(--brand);
   box-shadow: 0 2px 16px rgba(0,0,0,0.3);
+  
+  border-radius: var(--radius-lg);
+}
+
+.header-center {
+  flex: 1;
+  text-align: center;
 }
  
 .header-left {
@@ -90,16 +108,16 @@ header {
   align-items: center;
   gap: 12px;
 }
-
+ 
 .header-left img{
-  width: 100px;
-  height: 100px;
+  width: auto;
+  height: 42px;
+
   object-fit: contain;
-  flex-shrink: 0;
   display: block;
 }
  
-.header-title { font-size: 15px; font-weight: 600; color: #fff; }
+.header-title { font-size: 15px; font-weight: 600; color: #fff;}
 .header-sub { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 1px; }
  
 .header-right { display: flex; align-items: center; gap: 10px; }
@@ -126,10 +144,8 @@ header {
   white-space: nowrap;
 }
  
-/* LAYOUT */
 .container { max-width: 860px; margin: 0 auto; padding: 24px 16px 40px; }
  
-/* TABS */
 .tabs-wrapper {
   background: var(--surface);
   border: 0.5px solid var(--border);
@@ -162,12 +178,10 @@ header {
 [data-theme="dark"] .tab-btn.active { box-shadow: 0 2px 16px rgba(0,0,0,0.5); }
 .tab-btn:hover:not(.active) { background: var(--bg-secondary); color: var(--text); }
  
-/* PAGE */
 .page { display: none; }
 .page.active { display: block; animation: fadeIn .25s ease; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
  
-/* KPI GRID */
 .kpi-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -210,7 +224,6 @@ header {
 .kpi-value.amber { color: var(--amber); }
 .kpi-sub { font-size: 11px; color: var(--text-tertiary); margin-top: 5px; }
  
-/* CARD */
 .card {
   background: var(--surface);
   border: 0.5px solid var(--border);
@@ -227,10 +240,54 @@ header {
 .card-title i { font-size: 15px; color: var(--accent); }
 [data-theme="light"] .card-title i { color: var(--brand); }
  
-/* CHART */
+/* Chart toggle tabs */
+.chart-tabs {
+  display: flex; gap: 6px; margin-bottom: 14px;
+}
+.chart-tab {
+  font-size: 11px; font-weight: 600; padding: 5px 12px;
+  border-radius: 20px; border: 0.5px solid var(--border);
+  background: none; color: var(--text-secondary); cursor: pointer;
+  transition: all .2s;
+}
+.chart-tab.active {
+  background: var(--brand); color: var(--accent);
+  border-color: transparent;
+}
+[data-theme="dark"] .chart-tab.active { box-shadow: 0 1px 8px rgba(0,0,0,0.4); }
+.chart-tab:hover:not(.active) { background: var(--bg-secondary); color: var(--text); }
+ 
+/* Chart toggle tabs */
+.chart-tabs {
+  display: flex; gap: 6px; margin-bottom: 14px;
+}
+.chart-tab {
+  font-size: 11px; font-weight: 600; padding: 5px 12px;
+  border-radius: 20px; border: 0.5px solid var(--border);
+  background: none; color: var(--text-secondary); cursor: pointer;
+  transition: all .2s;
+}
+.chart-tab.active {
+  background: var(--brand); color: var(--accent);
+  border-color: transparent;
+}
+[data-theme="dark"] .chart-tab.active { box-shadow: 0 1px 8px rgba(0,0,0,0.4); }
+.chart-tab:hover:not(.active) { background: var(--bg-secondary); color: var(--text); }
+ 
+/* Legend */
+.legend-wrap {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;
+}
+.legend-item {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 11px; color: var(--text-secondary);
+}
+.legend-dot {
+  width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0;
+}
+ 
 .chart-wrap { position: relative; width: 100%; }
  
-/* TABLE */
 .table-wrap { overflow-x: auto; border-radius: var(--radius-md); }
 table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 480px; }
 th {
@@ -246,7 +303,11 @@ td { padding: 9px 12px; border-bottom: 0.5px solid var(--border); color: var(--t
 tr:last-child td { border-bottom: none; font-weight: 600; background: var(--bg-secondary); }
 tr:hover:not(:last-child) td { background: var(--bg-secondary); }
  
-/* BADGE */
+.setor-dot {
+  display: inline-block; width: 8px; height: 8px;
+  border-radius: 2px; margin-right: 6px; vertical-align: middle;
+}
+ 
 .badge {
   display: inline-block; font-size: 11px; font-weight: 500;
   padding: 3px 9px; border-radius: 20px;
@@ -255,7 +316,6 @@ tr:hover:not(:last-child) td { background: var(--bg-secondary); }
 .badge-amber { background: var(--amber-light); color: var(--amber); }
 .badge-gray { background: var(--bg-secondary); color: var(--text-tertiary); border: 0.5px solid var(--border); }
  
-/* COMPARE */
 .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
 .compare-card {
   background: var(--surface);
@@ -278,7 +338,6 @@ tr:hover:not(:last-child) td { background: var(--bg-secondary); }
 .compare-val.better { color: var(--green); }
 .compare-val.worse { color: var(--red); }
  
-/* SECTION HEADER */
 .section-header { display: flex; align-items: center; gap: 10px; margin: 22px 0 12px; }
 .section-label {
   font-size: 11px; font-weight: 700; color: var(--text-tertiary);
@@ -286,7 +345,6 @@ tr:hover:not(:last-child) td { background: var(--bg-secondary); }
 }
 .section-line { flex: 1; height: 0.5px; background: var(--border); }
  
-/* ROADMAP */
 .roadmap { display: flex; flex-direction: column; gap: 8px; }
 .roadmap-item {
   background: var(--surface);
@@ -309,7 +367,6 @@ tr:hover:not(:last-child) td { background: var(--bg-secondary); }
 .roadmap-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.55; }
 .roadmap-date { font-size: 11px; color: var(--text-tertiary); margin-top: 5px; }
  
-/* INFO BOX */
 .info-box {
   margin-top: 16px; padding: 13px 16px;
   background: var(--accent-dimmer);
@@ -322,15 +379,19 @@ tr:hover:not(:last-child) td { background: var(--bg-secondary); }
 .info-box i { font-size: 15px; flex-shrink: 0; margin-top: 1px; color: var(--accent); }
 [data-theme="light"] .info-box i { color: var(--brand); }
  
-/* FOOTER */
 footer {
   text-align: center; padding: 28px 16px 16px;
   font-size: 11px; color: var(--text-tertiary);
 }
  
-/* MOBILE */
 @media (max-width: 600px) {
   header { padding: 0 14px; height: 52px; }
+
+  .header-left img {
+    width: 70px;
+    height: 70px;
+  }
+
   .header-title { font-size: 13px; }
   .header-badge { display: none; }
   .container { padding: 16px 10px 32px; }
@@ -340,30 +401,53 @@ footer {
   .kpi-value { font-size: 18px; }
   .compare-grid { grid-template-columns: 1fr; }
   .card { padding: 14px; }
-  table { font-size: 12px; }
-  td, th { padding: 7px 8px; }
-}
- 
-@media (max-width: 380px) {
-  .kpi-grid { grid-template-columns: 1fr; }
+  
+  table { 
+    font-size: 10px; 
+  } 
+  
+  td, th { 
+    padding: 6px 4px; 
+  }
+
+  td, td strong {
+    font-size: 10px !important;   
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;    
+  }
+
+  table tr:last-child td {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
 }
 </style>
 </head>
 <body>
  
 <header>
-  <div class="header-left">
-    <img src="./logo_energin.png" alt="Energin">
-    <div>
+  <div class="header-content">
+
+    <div class="header-left">
+      <img src="./logo_energin.png" alt="Energin">
+    </div>
+
+    <div class="header-center">
       <div class="header-title">Compras</div>
       <div class="header-sub">Resultados e projeções em 2026</div>
     </div>
-  </div>
-  <div class="header-right">
-    <span class="header-badge"><i class="ti ti-calendar" style="font-size:12px;vertical-align:-1px;margin-right:4px;"></i>Maio 2026</span>
-    <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn" aria-label="Alternar tema">
-      <i class="ti ti-moon" id="themeIcon"></i>
-    </button>
+
+    <div class="header-right">
+      <span class="header-badge">
+        <i class="ti ti-calendar" style="font-size:12px;vertical-align:-1px;margin-right:4px;"></i>
+        Maio 2026
+      </span>
+
+      <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">
+        <i class="ti ti-moon" id="themeIcon"></i>
+      </button>
+    </div>
+
   </div>
 </header>
  
@@ -377,7 +461,7 @@ footer {
       <i class="ti ti-route"></i><span class="tab-label">Melhorias</span>
     </button>
   </nav> 
-  <!-- ===== PÁGINA 1: COMPRAS ===== -->
+ 
   <div id="page-compras" class="page active">
  
     <div class="kpi-grid">
@@ -385,7 +469,7 @@ footer {
         <div class="kpi-icon"><i class="ti ti-pig-money"></i></div>
         <div class="kpi-label">Total economizado em R$</div>
         <div class="kpi-value positive" id="kpi-economizado">R$ 0k</div>
-        <div class="kpi-sub">Fevereiro – Abril 2026</div>
+        <div class="kpi-sub">Janeiro – Abril 2026</div>
       </div>
       <div class="kpi accent">
         <div class="kpi-icon"><i class="ti ti-discount"></i></div>
@@ -404,6 +488,64 @@ footer {
         <div class="kpi-label">Total orçado em R$</div>
         <div class="kpi-value" id="kpi-orcado">R$ 0k</div>
         <div class="kpi-sub">Previsto</div>
+      </div>
+    </div>
+ 
+    <!-- NOVO: Gasto por Setor -->
+    <div class="card">
+      <div class="card-title"><i class="ti ti-building"></i>Gasto por Setor (Jan – Abr 2026)</div>
+ 
+      <div class="chart-tabs">
+        <button class="chart-tab active" onclick="switchSetorView('total', this)">Total Geral</button>
+        <button class="chart-tab" onclick="switchSetorView('jan', this)">Janeiro</button>
+        <button class="chart-tab" onclick="switchSetorView('fev', this)">Fevereiro</button>
+        <button class="chart-tab" onclick="switchSetorView('mar', this)">Março</button>
+        <button class="chart-tab" onclick="switchSetorView('abr', this)">Abril</button>
+      </div>
+ 
+      <div class="chart-wrap" style="height:300px;">
+        <canvas id="setorChart"></canvas>
+      </div>
+ 
+      <div class="table-wrap" style="margin-top:16px;">
+        <table>
+          <thead>
+            <tr><th>Setor</th><th>Orçado</th><th>Desconto</th><th>Gasto Real</th><th>% Desc.</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="setor-dot" style="background:#7CFFB8"></span>Elétrica</td>
+              <td>R$ 380.887,17</td><td>R$ 47.749,45</td><td>R$ 333.137,72</td><td>12,54%</td>
+            </tr>
+            <tr>
+              <td><span class="setor-dot" style="background:#60b8ff"></span>Saneamento</td>
+              <td>R$ 32.126,59</td><td>R$ 1.559,01</td><td>R$ 30.567,58</td><td>4,85%</td>
+            </tr>
+            <tr>
+              <td><span class="setor-dot" style="background:#ffb86c"></span>Fabiteck</td>
+              <td>R$ 12.585,46</td><td>R$ 1.885,15</td><td>R$ 10.700,31</td><td>14,98%</td>
+            </tr>
+            <tr>
+              <td><span class="setor-dot" style="background:#ff79c6"></span>Administrativo</td>
+              <td>R$ 11.180,18</td><td>R$ 25,50</td><td>R$ 11.154,68</td><td>0,23%</td>
+            </tr>
+            <tr>
+              <td><span class="setor-dot" style="background:#bd93f9"></span>Direção</td>
+              <td>R$ 879,20</td><td>R$ 131,87</td><td>R$ 747,33</td><td>15,00%</td>
+            </tr>
+            <tr>
+              <td><span class="setor-dot" style="background:#f1fa8c"></span>Manutenção</td>
+              <td>R$ 947,00</td><td>R$ 0,00</td><td>R$ 947,00</td><td>0,00%</td>
+            </tr>
+            <tr>
+              <td><strong>Total</strong></td>
+              <td><strong>R$ 438.605,60</strong></td>
+              <td><strong>R$ 51.350,98</strong></td>
+              <td><strong>R$ 387.254,62</strong></td>
+              <td><strong>12,41%</strong></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
  
@@ -426,18 +568,19 @@ footer {
             <tr><th>Mês</th><th>Orçado</th><th>Desconto</th><th>Gasto real</th><th>% Desc.</th><th>Status</th></tr>
           </thead>
           <tbody>
-            <tr><td>Fevereiro</td><td>R$ 24.742,07</td><td>R$ 3.530,26</td><td>R$ 21.211,81</td><td>16,64%</td><td><span class="badge badge-green">concluído</span></td></tr>
-            <tr><td>Março</td><td>R$ 127.815,12</td><td>R$ 15.446,88</td><td>R$ 112.368,24</td><td>13,75%</td><td><span class="badge badge-green">concluído</span></td></tr>
-            <tr><td>Abril</td><td>R$ 220.709,54</td><td>R$ 25.438,70</td><td>R$ 195.270,84</td><td>13,03%</td><td><span class="badge badge-green">concluído</span></td></tr>
+            <tr><td>Janeiro</td><td>R$ 15.641,23</td><td>R$ 1.279,94</td><td>R$ 14.361,29</td><td>8,61%</td><td><span class="badge badge-green">concluído</span></td></tr>
+            <tr><td>Fevereiro</td><td>R$ 29.228,98</td><td>R$ 3.530,26</td><td>R$ 25.698,72</td><td>13,74%</td><td><span class="badge badge-green">concluído</span></td></tr>
+            <tr><td>Março</td><td>R$ 166.411,84</td><td>R$ 20.501,45</td><td>R$ 145.910,39</td><td>14,05%</td><td><span class="badge badge-green">concluído</span></td></tr>
+            <tr><td>Abril</td><td>R$ 227.323,55</td><td>R$ 26.039,33</td><td>R$ 201.284,22</td><td>12,94%</td><td><span class="badge badge-green">concluído</span></td></tr>
             <tr><td>Maio – Dez</td><td>—</td><td>—</td><td>—</td><td>—</td><td><span class="badge badge-gray">aguardando</span></td></tr>
-            <tr><td>Total 2026</td><td>R$ 373.266,72</td><td>R$ 44.415,84</td><td>R$ 328.850,89</td><td>14,47%</td><td></td></tr>
+            <tr><td>Total 2026</td><td>R$ 438.605,60</td><td>R$ 51.350,98</td><td>R$ 387.254,62</td><td>12,41%</td><td></td></tr>
           </tbody>
         </table>
       </div>
     </div>
  
   </div>
-    <!-- ===== PÁGINA 3: MELHORIAS ===== -->
+ 
   <div id="page-roadmap" class="page">
  
     <div class="section-header">
@@ -448,7 +591,6 @@ footer {
     <div class="compare-grid">
       <div class="compare-card">
         <div class="compare-year">2025 — antes</div>
-        <!-- EDITE AQUI: situação anterior -->
         <div class="compare-item"><span class="compare-label">Processo de cotação</span><span class="compare-val worse">Informal</span></div>
         <div class="compare-item"><span class="compare-label">Controle de savings</span><span class="compare-val worse">Sem rastreio</span></div>
         <div class="compare-item"><span class="compare-label">Relatórios</span><span class="compare-val worse">Sem rastreio</span></div>
@@ -460,7 +602,6 @@ footer {
       </div>
       <div class="compare-card">
         <div class="compare-year now">2026 — agora</div>
-        <!-- EDITE AQUI: situação atual -->
         <div class="compare-item"><span class="compare-label">Processo de cotação</span><span class="compare-val better">Padronizado</span></div>
         <div class="compare-item"><span class="compare-label">Controle de savings</span><span class="compare-val better">14,47% desconto em média</span></div>
         <div class="compare-item"><span class="compare-label">Relatórios</span><span class="compare-val better">Dashboard mensal</span></div>
@@ -471,12 +612,12 @@ footer {
         <div class="compare-item"><span class="compare-label">Planilha de Fornecedores/Serviços</span><span class="compare-val better">Em implementação</span></div>
       </div>
     </div>
-     <div class="section-header">
+ 
+    <div class="section-header">
       <span class="section-label">Implementado</span>
       <div class="section-line"></div>
     </div>
  
-    <!-- EDITE AQUI: itens em andamento -->
     <div class="roadmap">
       <div class="roadmap-item">
         <div class="roadmap-icon icon-wip"><i class="ti ti-checklist"></i></div>
@@ -502,7 +643,7 @@ footer {
           <div class="roadmap-date"><i class="ti ti-circle-check" style="font-size:12px;vertical-align:-1px;"></i> Consolidado — 2026</div>
         </div>
       </div>
-         <div class="roadmap-item">
+      <div class="roadmap-item">
         <div class="roadmap-icon icon-wip"><i class="ti ti-checklist"></i></div>
         <div>
           <div class="roadmap-title">Planilha Financeira</div>
@@ -510,13 +651,13 @@ footer {
           <div class="roadmap-date"><i class="ti ti-circle-check" style="font-size:12px;vertical-align:-1px;"></i> Consolidado — 2026</div>
         </div>
       </div>
-
+    </div>
+ 
     <div class="section-header">
       <span class="section-label">Em andamento</span>
       <div class="section-line"></div>
     </div>
  
-    <!-- EDITE AQUI: itens em andamento -->
     <div class="roadmap">
       <div class="roadmap-item">
         <div class="roadmap-icon icon-wip"><i class="ti ti-file-description"></i></div>
@@ -582,7 +723,6 @@ footer {
           <div class="roadmap-date"><i class="ti ti-calendar" style="font-size:12px;vertical-align:-1px;"></i> Previsto 2026</div>
         </div>
       </div>
-
       <div class="roadmap-item">
         <div class="roadmap-icon icon-future"><i class="ti ti-target-arrow"></i></div>
         <div>
@@ -595,7 +735,7 @@ footer {
  
     <div class="info-box">
       <i class="ti ti-book"></i>
-      <span> “Todo trabalho árduo traz proveito, mas o só falar leva à pobreza.” — Provérbios 14:23</span>
+      <span> "Todo trabalho árduo traz proveito, mas o só falar leva à pobreza." — Provérbios 14:23</span>
     </div>
  
   </div>
@@ -605,9 +745,19 @@ footer {
 <footer>Setor de Compras · Resultados 2026</footer>
  
 <script>
-/* ======================================================
-   TEMA
-====================================================== */
+ 
+const SETORES = ['ELÉTRICA','SANEAMENTO','FABITECK','ADMINISTRATIVO','DIREÇÃO','MANUTENÇÃO'];
+const SETOR_LABELS = ['Elétrica','Saneamento','Fabiteck','Administrativo','Direção','Manutenção'];
+ 
+const SETOR_GASTOS  = [333137.72, 30567.58, 7806.15, 11154.68, 747.33, 947.00];
+const SETOR_ORCADOS = [380887.17, 32126.59, 9183.11, 11180.18,  879.20, 947.00];
+ 
+const COLORS_DARK  = ['#7CFFB8','#60b8ff','#ffb86c','#ff79c6','#bd93f9','#f1fa8c'];
+const COLORS_LIGHT = ['#0E1543','#1a5fa8','#b05a00','#8a1060','#5a2d99','#7a7000'];
+ 
+// ── THEME ─────────────────────────────────────────────────────────────────
+function isDark() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
+ 
 function getPreferred() {
   const stored = localStorage.getItem('theme');
   if (stored) return stored;
@@ -618,15 +768,20 @@ function applyTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
   document.getElementById('themeIcon').className = theme === 'dark' ? 'ti ti-sun' : 'ti ti-moon';
   localStorage.setItem('theme', theme);
-  /* Rebuild só se o Chart.js já carregou */
   if (typeof Chart !== 'undefined') rebuildCharts();
+  updateSetorDots();
 }
  
 function toggleTheme() {
-  applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  applyTheme(isDark() ? 'light' : 'dark');
 }
  
-/* Aplica tema ANTES do Chart.js existir — rebuildCharts fica pra depois */
+function updateSetorDots() {
+  document.querySelectorAll('.setor-dot').forEach((dot, i) => {
+    dot.style.background = isDark() ? COLORS_DARK[i] : COLORS_LIGHT[i];
+  });
+}
+ 
 (function() {
   const t = localStorage.getItem('theme') ||
     (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -634,93 +789,200 @@ function toggleTheme() {
   document.getElementById('themeIcon').className = t === 'dark' ? 'ti ti-sun' : 'ti ti-moon';
 })();
  
-/* ======================================================
-   TABS
-====================================================== */
+// ── TABS ──────────────────────────────────────────────────────────────────
 function showPage(id, btn) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   document.getElementById('page-' + id).classList.add('active');
   btn.classList.add('active');
-  if (id === 'compras')    { buildComprasChart(); animateKpis('compras'); }
-  if (id === 'saneamento') { buildSanChart();     animateKpis('saneamento'); }
-  if (id === 'roadmap')    animateKpis('roadmap');
+  if (id === 'compras') { buildSetorChart(); buildComprasChart(); animateKpis('compras'); }
+  if (id === 'roadmap') animateKpis('roadmap');
 }
  
-/* ======================================================
-   CORES DINÂMICAS
-====================================================== */
 function colors() {
-  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const dark = isDark();
   return {
-    brand:   '#0E1543',
-    accent:  '#7CFFB8',
     grid:    dark ? 'rgba(255,255,255,0.06)' : 'rgba(14,21,67,0.07)',
     text:    dark ? '#8b93c8' : '#4a5275',
     barA:    dark ? '#7CFFB8' : '#0E1543',
-    barB:    dark ? 'rgba(124,255,184,0.30)' : 'rgba(14,21,67,0.28)',
-    labelTop: dark ? '#7CFFB8' : '#0E1543',
-    labelSub: dark ? 'rgba(124,255,184,0.55)' : 'rgba(14,21,67,0.45)',
+    accent:  '#7CFFB8',
     ttBg:    '#0E1543',
-    ttBody:  dark ? '#e8eaf5' : '#ffffff',
   };
 }
  
-/* ======================================================
-   PLUGIN: labels no topo das barras (funciona em Chart.js 4)
-====================================================== */
+function setorColors() {
+  return isDark() ? COLORS_DARK : COLORS_LIGHT;
+}
+ 
+function buildLegend() {
+  const wrap = document.getElementById('legend-setor');
+  const cols = setorColors();
+  wrap.innerHTML = SETOR_LABELS.map((l, i) =>
+    `<div class="legend-item">
+      <div class="legend-dot" style="background:${cols[i]}"></div>
+      <span>${l}</span>
+    </div>`
+  ).join('');
+}
+ 
+let setorInst = null;
+let setorView = 'total';
+ 
+const MONTHLY_BY_IDX = [
+  [7731.92,  16321.25,  115707.91, 193376.64], // ELÉTRICA
+  [4376.59,   4486.91,  16115.94,  5588.14],    // SANEAMENTO
+  [0,        7806.15,   0,         0],          // FABITECK
+  [1305.78,  0,         7529.46,   2319.44],    // ADMINISTRATIVO
+  [0,        0,         747.33,    0],          // DIREÇÃO
+  [947.00,   0,         0,         0],          // MANUTENÇÃO
+];
+const MES_IDX = { jan: 0, fev: 1, mar: 2, abr: 3 };
+ 
+function switchSetorView(view, btn) {
+  setorView = view;
+  document.querySelectorAll('.chart-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  buildSetorChart();
+}
+ 
+function buildSetorChart() {
+  const el = document.getElementById('setorChart');
+  if (!el) return;
+  if (setorInst) { setorInst.destroy(); setorInst = null; }
+ 
+  const c = colors();
+  const dark = isDark();
+  const colMain = dark ? '#7CFFB8' : '#0E1543';
+  const colSub  = dark ? 'rgba(124,255,184,0.6)' : 'rgba(14,21,67,0.45)';
+ 
+  let gastos;
+  if (setorView === 'total') {
+    gastos = SETOR_GASTOS;
+  } else {
+    const idx = MES_IDX[setorView];
+    gastos = MONTHLY_BY_IDX.map(m => m[idx]);
+  }
+ 
+  const totalGasto = gastos.reduce((a, b) => a + b, 0);
+ 
+  let labels = SETOR_LABELS;
+  let data = gastos;
+  if (setorView !== 'total') {
+    const filtered = SETOR_LABELS.map((l, i) => ({ l, v: gastos[i] })).filter(x => x.v > 0);
+    labels = filtered.map(x => x.l);
+    data   = filtered.map(x => x.v);
+  }
+ 
+  const setorTopLabelPlugin = {
+    id: 'setorTopLabels',
+    afterDatasetsDraw(chart) {
+      const { ctx } = chart;
+      const meta = chart.getDatasetMeta(0);
+      meta.data.forEach((bar, i) => {
+        const val = chart.data.datasets[0].data[i];
+        if (!val) return;
+        const pct = ((val / totalGasto) * 100).toFixed(1) + '%';
+        ctx.save();
+        ctx.textAlign = 'center';
+        ctx.font = '11px Nunito, sans-serif';
+        ctx.fillStyle = colMain;
+        ctx.fillText('R$ ' + (val >= 1000 ? (val/1000).toFixed(1)+'k' : val.toFixed(0)), bar.x, bar.y - 22);
+        ctx.font = '11px Nunito, sans-serif';
+        ctx.fillStyle = colSub;
+        ctx.fillText('(' + pct + ')', bar.x, bar.y - 8);
+        ctx.restore();
+      });
+    }
+  };
+ 
+  setorInst = new Chart(el, {
+    type: 'bar',
+    plugins: [setorTopLabelPlugin],
+    data: {
+      labels,
+      datasets: [{
+        label: 'Gasto Real (R$)',
+        data,
+        backgroundColor: c.barA,
+        borderRadius: 10,
+        borderSkipped: false,
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: { duration: 900, easing: 'easeOutQuart' },
+      layout: { padding: { top: 40 } },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: '#0E1543',
+          titleColor: '#fff',
+          bodyColor: dark ? '#7CFFB8' : '#e8eaf5',
+          padding: 10, cornerRadius: 8,
+          callbacks: {
+            label: ctx => ' R$ ' + ctx.raw.toLocaleString('pt-BR', {minimumFractionDigits:2}),
+            afterLabel: ctx => ' ' + ((ctx.raw / totalGasto)*100).toFixed(1) + '% do total'
+          }
+        }
+      },
+      scales: {
+        x: {
+          ticks: { color: c.text, font: { size: 12, weight: '500' }, autoSkip: false },
+          grid: { display: false },
+          border: { display: false }
+        },
+        y: {
+          ticks: { color: c.text, callback: v => 'R$' + (v/1000).toFixed(0)+'k', font: { size: 11 } },
+          grid: { color: c.grid },
+          border: { display: false }
+        }
+      }
+    }
+  });
+}
+ 
 const topLabelPlugin = {
   id: 'topLabels',
   afterDatasetsDraw(chart, args, opts) {
     if (!opts || !opts.enabled) return;
     const { ctx } = chart;
     const meta = chart.getDatasetMeta(0);
-    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const dark = isDark();
     const colMain = dark ? '#7CFFB8' : '#0E1543';
     const colSub  = dark ? 'rgba(124,255,184,0.6)' : 'rgba(14,21,67,0.45)';
- 
     meta.data.forEach((bar, i) => {
       const val  = chart.data.datasets[0].data[i];
       const pcts = opts.pct || [];
-      const x = bar.x;
-      const y = bar.y;
- 
       ctx.save();
       ctx.textAlign = 'center';
       ctx.font = '11px Nunito, sans-serif';
       ctx.fillStyle = colMain;
-      ctx.fillText('R$ ' + (val / 1000).toFixed(1) + 'k', x, y - 22);
- 
+      ctx.fillText('R$ ' + (val / 1000).toFixed(1) + 'k', bar.x, bar.y - 22);
       if (pcts[i]) {
         ctx.font = '11px Nunito, sans-serif';
         ctx.fillStyle = colSub;
-        ctx.fillText('(' + pcts[i] + ')', x, y - 8);
+        ctx.fillText('(' + pcts[i] + ')', bar.x, bar.y - 8);
       }
       ctx.restore();
     });
   }
 };
- 
 Chart.register(topLabelPlugin);
  
-/* ======================================================
-   CHART: COMPRAS
-====================================================== */
 let comprasInst = null;
  
 function buildComprasChart() {
   const el = document.getElementById('comprasChart');
   if (!el) return;
   if (comprasInst) { comprasInst.destroy(); comprasInst = null; }
- 
   const c = colors();
-  const savings = [3530.26, 15446.88, 25438.70];
-  const pct     = ['16,64%', '13,75%', '13,03%'];
- 
+  const savings = [1279.94, 3530.26, 20501.45, 26039.33];
+  const pct     = ['8,91%', '13,74%', '14,05%', '12,94%'];
   comprasInst = new Chart(el, {
     type: 'bar',
     data: {
-      labels: ['Fevereiro', 'Março', 'Abril'],
+      labels: ['Janeiro', 'Fevereiro', 'Março', 'Abril'],
       datasets: [{
         label: 'Economia (R$)',
         data: savings,
@@ -737,11 +999,10 @@ function buildComprasChart() {
       plugins: {
         legend: { display: false },
         tooltip: {
-          backgroundColor: c.ttBg,
+          backgroundColor: '#0E1543',
           titleColor: '#fff',
-          bodyColor: c.accent,
-          padding: 10,
-          cornerRadius: 8,
+          bodyColor: '#7CFFB8',
+          padding: 10, cornerRadius: 8,
           callbacks: {
             label: ctx => ' R$ ' + ctx.raw.toLocaleString('pt-BR', { minimumFractionDigits: 2 }),
             afterLabel: ctx => ' Desconto: ' + pct[ctx.dataIndex]
@@ -765,98 +1026,18 @@ function buildComprasChart() {
   });
 }
  
-/* ======================================================
-   CHART: SANEAMENTO
-====================================================== */
-let sanInst = null;
- 
-function buildSanChart() {
-  const el = document.getElementById('sanChart');
-  if (!el) return;
-  if (sanInst) { sanInst.destroy(); sanInst = null; }
- 
-  const c = colors();
- 
-  sanInst = new Chart(el, {
-    type: 'bar',
-    data: {
-      labels: ['Pessoal', 'Custos Fixos', 'Compras', 'Equipamentos', 'Aluguel', 'Variáveis'],
-      datasets: [
-        {
-          label: 'Março',
-          data: [64980.18, 82935.59, 19967.24, 14634.65, 8500, 700],
-          backgroundColor: c.barA,
-          borderRadius: 6,
-          borderSkipped: false,
-        },
-        {
-          label: 'Abril',
-          data: [61942.82, 88357.40, 19151.10, 19730.38, 7750, 600],
-          backgroundColor: c.barB,
-          borderRadius: 6,
-          borderSkipped: false,
-        }
-      ]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      animation: { duration: 900, easing: 'easeOutQuart' },
-      plugins: {
-        legend: { display: false },
-        topLabels: { enabled: false },
-        tooltip: {
-          backgroundColor: c.ttBg,
-          titleColor: '#fff',
-          bodyColor: c.ttBody,
-          padding: 10,
-          cornerRadius: 8,
-          callbacks: {
-            label: ctx => ' ' + ctx.dataset.label + ': R$ ' +
-              ctx.raw.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 0 })
-          }
-        }
-      },
-      scales: {
-        x: {
-          ticks: { color: c.text, font: { size: 11 }, autoSkip: false, maxRotation: 15 },
-          grid: { display: false },
-          border: { display: false }
-        },
-        y: {
-          ticks: { color: c.text, callback: v => 'R$' + (v / 1000).toFixed(0) + 'k', font: { size: 11 } },
-          grid: { color: c.grid },
-          border: { display: false }
-        }
-      }
-    }
-  });
-}
- 
-/* ======================================================
-   REBUILD ao trocar tema
-====================================================== */
 function rebuildCharts() {
   const active = document.querySelector('.page.active');
   if (!active) return;
-  if (active.id === 'page-compras')    buildComprasChart();
-  if (active.id === 'page-saneamento') buildSanChart();
+  if (active.id === 'page-compras') { buildSetorChart(); buildComprasChart(); }
 }
  
-/* ======================================================
-   CONTADOR ANIMADO NOS KPIs
-====================================================== */
 const kpiData = {
   compras: [
-    { sel: '#kpi-economizado', start: 0, end: 44.4,  prefix: 'R$ ', suffix: 'k', dec: 1 },
-    { sel: '#kpi-desconto',    start: 0, end: 14.47, prefix: '',    suffix: '%', dec: 2 },
-    { sel: '#kpi-gasto',       start: 0, end: 328.9, prefix: 'R$ ', suffix: 'k', dec: 1 },
-    { sel: '#kpi-orcado',      start: 0, end: 373.3, prefix: 'R$ ', suffix: 'k', dec: 1 },
-  ],
-  saneamento: [
-    { sel: '#kpi-total-san',   start: 0, end: 389.2, prefix: 'R$ ', suffix: 'k', dec: 1 },
-    { sel: '#kpi-media-san',   start: 0, end: 194.6, prefix: 'R$ ', suffix: 'k', dec: 1 },
-    { sel: '#kpi-pessoal-san', start: 0, end: 126.9, prefix: 'R$ ', suffix: 'k', dec: 1 },
+    { sel: '#kpi-economizado', start: 0, end: 51.35098,  prefix: 'R$ ', suffix: 'k', dec: 1 },
+    { sel: '#kpi-desconto',    start: 0, end: 12.41, prefix: '',    suffix: '%', dec: 2 },
+    { sel: '#kpi-gasto',       start: 0, end: 387.25462, prefix: 'R$ ', suffix: 'k', dec: 1 },
+    { sel: '#kpi-orcado',      start: 0, end: 438.6056, prefix: 'R$ ', suffix: 'k', dec: 1 },
   ]
 };
  
@@ -877,15 +1058,12 @@ function animateKpis(page) {
   const list = kpiData[page];
   if (!list) return;
   list.forEach(item => {
-    const el = document.querySelector(item.sel);
-    animateCounter(el, item.start, item.end, item.prefix, item.suffix, item.dec, 950);
+    animateCounter(document.querySelector(item.sel), item.start, item.end, item.prefix, item.suffix, item.dec, 950);
   });
 }
  
-/* ======================================================
-   INIT
-====================================================== */
 window.addEventListener('load', function() {
+  buildSetorChart();
   buildComprasChart();
   animateKpis('compras');
 });
