@@ -47,11 +47,11 @@
 [data-theme="dark"] {
   --bg: #0b0f2a;
   --bg-secondary: #0e1338;
-  --bg-tertiary: #080d20;
-  --surface: #111840;
+  --bg-tertiary: #0a1524;
+  --surface: #0E1543;
   --text: #e8eaf5;
-  --text-secondary: #8b93c8;
-  --text-tertiary: #4a5280;
+  --text-secondary: #ffffff;
+  --text-tertiary: #cccccc ;
   --border: rgba(124,255,184,0.1);
   --border-md: rgba(124,255,184,0.2);
   --shadow: 0 2px 20px rgba(0,0,0,0.4);
@@ -465,33 +465,32 @@ footer {
   <div id="page-compras" class="page active">
  
     <div class="kpi-grid">
-      <div class="kpi accent">
-        <div class="kpi-icon"><i class="ti ti-pig-money"></i></div>
-        <div class="kpi-label">Total economizado em R$</div>
-        <div class="kpi-value positive" id="kpi-economizado">R$ 0k</div>
-        <div class="kpi-sub">Janeiro – Abril 2026</div>
+      <div class="kpi">
+        <div class="kpi-icon"><i class="ti ti-clipboard-list"></i></div>
+        <div class="kpi-label">VALOR TOTAL ORÇADO</div>
+        <div class="kpi-value" id="kpi-orcado">R$ 0k</div>
+        <div class="kpi-sub">Janeiro até abril</div>
       </div>
       <div class="kpi accent">
-        <div class="kpi-icon"><i class="ti ti-discount"></i></div>
-        <div class="kpi-label">Desconto médio em %</div>
-        <div class="kpi-value positive" id="kpi-desconto">0%</div>
-        <div class="kpi-sub">Desconto sobre valor orçado</div>
+        <div class="kpi-icon"><i class="ti ti-pig-money"></i></div>
+        <div class="kpi-label">TOTAL EM DESCONTOS</div>
+        <div class="kpi-value positive" id="kpi-economizado">R$ 0k</div>
+        <div class="kpi-sub">Negociados</div>
       </div>
       <div class="kpi">
         <div class="kpi-icon"><i class="ti ti-receipt"></i></div>
-        <div class="kpi-label">Total gasto em R$</div>
+        <div class="kpi-label">VALOR FINAL GASTO</div>
         <div class="kpi-value" id="kpi-gasto">R$ 0k</div>
-        <div class="kpi-sub">Realizado</div>
+        <div class="kpi-sub">Fechados</div>
       </div>
-      <div class="kpi">
-        <div class="kpi-icon"><i class="ti ti-clipboard-list"></i></div>
-        <div class="kpi-label">Total orçado em R$</div>
-        <div class="kpi-value" id="kpi-orcado">R$ 0k</div>
-        <div class="kpi-sub">Previsto</div>
+      <div class="kpi accent">
+        <div class="kpi-icon"><i class="ti ti-discount"></i></div>
+        <div class="kpi-label">MÉDIA DE DESCONTO</div>
+        <div class="kpi-value positive" id="kpi-desconto">0%</div>
+        <div class="kpi-sub">Sobre valor orçado</div>
       </div>
     </div>
  
-    <!-- NOVO: Gasto por Setor -->
     <div class="card">
       <div class="card-title"><i class="ti ti-building"></i>Gasto por Setor (Jan – Abr 2026)</div>
  
@@ -1067,6 +1066,7 @@ window.addEventListener('load', function() {
   buildComprasChart();
   animateKpis('compras');
 });
+
 </script>
 </body>
 </html>
